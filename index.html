@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMOBX | Performance Imobiliária</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-canvas">
+        <div class="mesh-glow"></div>
+    </div>
+
+    <nav>
+        <div class="logo-container">
+            <div class="logo-main">IMOB<span>X</span></div>
+            <div class="logo-sub">Performance Imobiliária</div>
+        </div>
+    </nav>
+
+    <main class="full-screen">
+        <div class="content-wrapper">
+            <div class="hero-text-block">
+                <h1>
+                    <span>O novo nível da</span>
+                    <span class="accent">Gestão Imobiliária</span>
+                </h1>
+
+                <p>
+                    Onde estratégia encontra resultados de escala. <br>
+                    Excelência não é um ato, é a nossa cultura.
+                </p>
+            </div>
+
+            <div class="status-block">
+                <div class="coming-soon">EM BREVE</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Partnership Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <button id="close-modal-x" class="close-x">&times;</button>
+            <p>Converse com nosso comercial para alinharmos uma possivel parceiria e criação de novos projetos para sua empresa!</p>
+            <div class="modal-btns">
+                <a href="https://wa.me/5518981014240?text=Olá, Gostaria de falar mais sobre a parceria com a Aurion Solutions." target="_blank" class="btn-conversar">Conversar</a>
+                <button id="close-modal-btn" class="btn-continuar">Continuar no site</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Reveal animations
+            const elements = document.querySelectorAll('.hero-text-block > *, .status-block');
+            elements.forEach((el, i) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(15px)';
+                el.style.transition = `all 0.6s ease-out ${i * 0.1}s`;
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+
+            // Modal Logic
+            const overlay = document.getElementById('modal-overlay');
+            const closeX = document.getElementById('close-modal-x');
+            const closeBtn = document.getElementById('close-modal-btn');
+
+            const closeModal = () => {
+                overlay.classList.remove('active');
+            };
+
+            closeX.addEventListener('click', closeModal);
+            closeBtn.addEventListener('click', closeModal);
+            overlay.addEventListener('click', (e) => {
+                if(e.target === overlay) closeModal();
+            });
+
+            // Show modal after 5 seconds
+            setTimeout(() => {
+                overlay.classList.add('active');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
